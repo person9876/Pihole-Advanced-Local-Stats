@@ -1,0 +1,14 @@
+# SQLite database files (Keep your personal data out of the repo!)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

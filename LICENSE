@@ -1,6 +1,86 @@
+Here are the files you need to get your repository set up. You can copy and paste these directly into GitHub.
+
+### 1. `.gitignore`
+
+Create a new file named `.gitignore` in your repository and paste this in. This is the most critical step to ensure you don't accidentally publish your personal DNS logs.
+
+```text
+# SQLite database files (Keep your personal data out of the repo!)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+```
+
+---
+
+### 2. `README.md`
+
+Create a new file named `README.md` and paste the following markdown. It accurately reflects the features and privacy guarantees built into your code.
+
+```markdown
+# Pi-hole Local Stats
+
+**local · browser-only · no server**
+
+A serverless, single-page dashboard for analyzing your Pi-hole query logs. 
+
+This tool computes per-client query breakdowns and per-blocklist block attribution entirely in your browser tab using WebAssembly SQLite (`sql.js`).[cite: 1] Everything runs locally on your machine—no data is uploaded to any server.[cite: 1]
+
+## Features
+* **Per-Client Breakdowns:** See total, blocked, and allowed queries, plus the overall block percentage for each client on your network.[cite: 1]
+* **Top Domains:** View top blocked domains, top permitted domains, and top permitted root domains (calculated using a bundled public-suffix rule set).[cite: 1]
+* **Blocklist Attribution:** If you load your `gravity.db` file, the tool maps blocked domains back to the specific lists that blocked them.[cite: 1] It ranks your lists by total blocks and unique domains, and even flags "zero-hit" lists that aren't doing any work.[cite: 1]
+* **Optional Geolocation:** An opt-in feature to look up the origin countries of your top blocked domains.[cite: 1]
+* **Date Filtering:** Filter your data by the last 24 hours, 7 days, 30 days, or a custom date range.[cite: 1]
+
+## Compatibility
+Built specifically for the `pihole-FTL.db` and `gravity.db` schema used in **Pi-hole v6**.[cite: 1]
+
+## How to Use
+
+1. **Download the HTML file:** Save `pihole-local-stats.html` to your computer and open it in any modern web browser.
+2. **Back up your live Pi-hole databases:** It's highly recommended to make a copy of your live databases rather than downloading them directly while in use. Run this on your Pi-hole server:[cite: 1]
+   ```bash
+   sudo sqlite3 /etc/pihole/pihole-FTL.db ".backup /tmp/pihole-FTL.db"
+
+```
+
+*(You can do the same for `/etc/pihole/gravity.db` if you want blocklist attribution).*
+3. **Transfer the files:** Use `scp` or your preferred method to pull the copied databases down to your local machine.
+4. **Analyze:** Drag and drop `pihole-FTL.db` (required) and `gravity.db` (optional) into the browser window and click **Analyze**.
+
+## Privacy & Security
+
+Nothing you load into this tool is uploaded anywhere. The database analysis happens entirely in your browser's memory.
+
+**The only exception:** If you explicitly click the *"Look up countries for these domains"* button, the tool will contact Cloudflare's DNS-over-HTTPS resolver to get the IP address, and `ipwho.is` to get the country data. This is done one domain at a time, strictly for the domains in your Top Blocked list. If you skip this button, the tool remains 100% offline.
+
+## License
+
+MIT License. See `LICENSE` for more information.
+
+```
+
+---
+
+### 3. `LICENSE`
+Create a file named exactly `LICENSE` (no extension) and paste the standard MIT license text below. Just replace `[Year]` and `[Your Name/Handle]` at the top.
+
+```text
 MIT License
 
-Copyright (c) 2026 person9876
+Copyright (c) [Year] [Your Name/Handle]
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +99,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+```
