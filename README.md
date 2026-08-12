@@ -27,3 +27,4 @@ Built specifically for the `pihole-FTL.db` and `gravity.db` schema used in **Pi-
    2. scp pi@<pihole-ip>:/tmp/pihole-FTL.db C:\\Users\\user\\Downloads\\pihole-FTL.db
    3. scp pi@pi@<pihole-ip>:/etc/pihole/gravity.db C:\\Users\\user\\Downloads\\gravity.db
 
+<img width="894" height="1282" alt="image" src="https://github.com/user-attachments/assets/2d8160f5-da41-4a0a-9cd0-6027ef57cfd4" />
